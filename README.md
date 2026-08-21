@@ -205,12 +205,6 @@ RealShield/
 
 The application is intentionally implemented as a **single-file demo**, including the backend, ML pipeline, fraud rules, WebSocket handling, and frontend dashboard.
 
-## ⚠️ Disclaimer
-
-This project is a **demonstration/educational system** using synthetically generated transaction data.
-
-It is not intended for production financial fraud detection. Real-world fraud detection systems require production-grade data pipelines, model monitoring, security controls, authentication, persistent storage, compliance requirements, and extensive validation on real transaction data.
-
 ## 📌 Future Improvements
 
 Potential improvements include:
@@ -239,4 +233,7 @@ Backend-focused developer interested in:
 * System Design
 * DSA
 * Real-time backend systems
+abc def ghi jkl mno pqr stu
+
+abc def ghi jkl mno pqr stu
 abc def ghi jkl mno pqr stu
