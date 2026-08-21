@@ -1,200 +1,120 @@
 # 🛡️ RealShield — Real-Time Fraud Detection Demo
 
-RealShield is a **real-time fraud detection platform demo** built with Python, LightGBM, FastAPI, and WebSockets.
+A real-time fraud detection application built with **Python, LightGBM, FastAPI, and WebSockets**.
 
-The application generates synthetic financial transactions, trains a machine-learning fraud detection model, combines ML predictions with deterministic fraud rules, and streams scored transactions to a live web dashboard.
+## Features
 
-## 🚀 Features
+* Synthetic transaction data generation
+* LightGBM-based fraud detection
+* Rule-based fraud detection layer
+* Real-time transaction stream simulation
+* Real-time fraud scoring
+* Risk-based transaction decisions
+* Feature-level fraud explanations
+* Live investigation/alert queue
+* WebSocket-based real-time dashboard
+* Alert resolution as confirmed fraud or false positive
 
-* Generate a balanced synthetic transaction dataset
-* Train a **LightGBM binary classification model**
-* Combine ML predictions with an explainable **rules-based fraud detection layer**
-* Simulate a live transaction stream without an external message broker
-* Score transactions in real time
-* Classify transactions into:
+## Tech Stack
 
-  * `APPROVE`
-  * `REVIEW`
-  * `STEP_UP_AUTH`
-  * `BLOCK`
-* Provide feature-level explanations for fraud scores
-* Maintain a live investigation/alert queue
-* Resolve alerts as:
+* Python
+* LightGBM
+* Pandas
+* NumPy
+* Scikit-learn
+* FastAPI
+* Uvicorn
+* WebSockets
+* HTML
+* CSS
+* JavaScript
 
-  * Confirmed fraud
-  * False positive
-* Real-time dashboard using **WebSockets**
-* Everything runs from a **single Python file**
+## Fraud Detection
 
-## 🏗️ Architecture
+The system combines a machine-learning model with deterministic fraud rules.
 
-```text
-                 ┌─────────────────────┐
-                 │ Synthetic Generator │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │   LightGBM Model    │
-                 │   Fraud Prediction  │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │    Rules Layer      │
-                 │ Explainable Checks  │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │   Risk Scoring      │
-                 │ ML + Rules Fusion   │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │    FastAPI Server   │
-                 └──────────┬──────────┘
-                            │
-                       WebSocket
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │   Live Dashboard    │
-                 │ Transactions/Alerts │
-                 └─────────────────────┘
-```
-
-## 🧠 Fraud Detection
-
-The system uses two layers for fraud detection.
-
-### 1. Machine Learning Model
-
-A **LightGBM binary classification model** is trained on synthetic legitimate and fraudulent transactions.
-
-The model considers features such as:
+### Machine Learning Features
 
 * Transaction amount
 * Hour of day
 * Day of week
-* Spending deviation
+* Spending deviation from account average
 * Account age
-* Time since previous transaction
+* Time since last transaction
 * Geographic velocity
 * New device
 * New payment method
 * IP/billing country mismatch
 * Billing/shipping mismatch
-* Shared devices
-* Shared IP addresses
+* Shared device with flagged accounts
+* Shared IP with flagged accounts
 * Currency
 * Merchant category
 * Payment channel
 
-### 2. Rules Layer
+### Rules Layer
 
-The application also applies deterministic fraud rules for highly suspicious transactions.
+The rules layer detects high-risk patterns such as:
 
-Examples include:
-
-* Very high transaction amount
+* Very high transaction amounts
 * Impossible travel velocity
-* Device/IP linked to multiple flagged accounts
-* New account making a large purchase
+* Devices/IPs linked to multiple flagged accounts
+* New accounts making large purchases
 
-The ML score and triggered rules are combined to produce the final risk score.
+## Risk Decisions
 
-## 🎯 Risk Decisions
+| Risk Score    | Decision     |
+| ------------- | ------------ |
+| `< 0.25`      | APPROVE      |
+| `0.25 – 0.44` | REVIEW       |
+| `0.45 – 0.74` | STEP_UP_AUTH |
+| `>= 0.75`     | BLOCK        |
 
-| Risk Score    | Decision       |
-| ------------- | -------------- |
-| `< 0.25`      | `APPROVE`      |
-| `0.25 – 0.44` | `REVIEW`       |
-| `0.45 – 0.74` | `STEP_UP_AUTH` |
-| `>= 0.75`     | `BLOCK`        |
+## Architecture
 
-## 📊 Dashboard
-
-The application provides a live dashboard displaying:
-
-* Real-time transaction stream
-* Transaction amount and currency
-* Fraud risk score
-* Current decision
-* Top fraud reasons
-* Number of transactions scored
-* Number of alerts
-* Number of blocked transactions
-* Investigation queue
-
-Alerts can be manually resolved as either **Confirmed Fraud** or **False Positive**.
-
-## 🛠️ Tech Stack
-
-* **Python**
-* **LightGBM** — Machine learning fraud classifier
-* **Pandas** — Data processing
-* **NumPy** — Numerical computation
-* **Scikit-learn** — Dataset splitting
-* **FastAPI** — Backend/API server
-* **WebSockets** — Real-time transaction streaming
-* **Uvicorn** — ASGI server
-* **HTML/CSS/JavaScript** — Embedded frontend dashboard
-
-## 📦 Installation
-
-Clone the repository:
-
-```bash
-git clone <your-repository-url>
-cd <your-repository-folder>
+```text
+Synthetic Transactions
+          │
+          ▼
+   LightGBM Model
+          │
+          ▼
+     Rules Layer
+          │
+          ▼
+    Risk Scoring
+          │
+          ▼
+      FastAPI
+          │
+      WebSocket
+          │
+          ▼
+   Live Dashboard
+          │
+          ├── Transaction Stream
+          └── Investigation Queue
 ```
 
-Install the dependencies:
+## Installation
 
 ```bash
 pip install fastapi "uvicorn[standard]" lightgbm pandas numpy scikit-learn
 ```
 
-## ▶️ Running the Application
-
-Run:
+## Run
 
 ```bash
 python realshield_app.py
 ```
 
-The application will start on:
+Open:
 
 ```text
 http://localhost:8000
 ```
 
-Open the URL in your browser to access the live fraud monitoring dashboard.
-
-## 🔄 How It Works
-
-When the application starts:
-
-1. A synthetic dataset containing legitimate and fraudulent transactions is generated.
-2. A LightGBM fraud detection model is trained.
-3. The FastAPI server starts.
-4. A background task begins generating transactions every ~1–2 seconds.
-5. Each transaction is passed through the ML model.
-6. The deterministic rules layer checks for high-risk patterns.
-7. The ML score and rules are combined into a final risk score.
-8. The transaction receives a decision.
-9. The result is broadcast to connected dashboard clients using WebSockets.
-10. Suspicious transactions are added to the investigation queue.
-
-## 🔍 Explainability
-
-RealShield provides explanations for individual fraud predictions using LightGBM's feature contribution output.
-
-The dashboard displays the most influential features contributing to the transaction's risk score, helping an investigator understand **why a transaction was considered suspicious**.
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 RealShield/
@@ -203,37 +123,18 @@ RealShield/
 └── README.md
 ```
 
-The application is intentionally implemented as a **single-file demo**, including the backend, ML pipeline, fraud rules, WebSocket handling, and frontend dashboard.
+## How It Works
 
-## 📌 Future Improvements
-
-Potential improvements include:
-
-* Kafka-based transaction streaming
-* Redis for real-time state and caching
-* PostgreSQL/MySQL for persistent transaction storage
-* Authentication and role-based access control
-* Model monitoring and drift detection
-* More advanced anomaly detection
-* Historical fraud analytics
-* Docker deployment
-* Cloud deployment
-* Automated model retraining
-* Production-grade logging and observability
-
-## 👨‍💻 Author
-
-**Sri Ram**
-
-Backend-focused developer interested in:
-
-* Java & Spring Boot
-* Python
-* Machine Learning
-* System Design
-* DSA
-* Real-time backend systems
-abc def ghi jkl mno pqr stu
-
-abc def ghi jkl mno pqr stu
-abc def ghi jkl mno pqr stu
+1. Generate synthetic legitimate and fraudulent transactions.
+2. Train the LightGBM fraud detection model.
+3. Start the FastAPI application.
+4. Generate transactions continuously in the background.
+5. Score each transaction using the ML model.
+6. Apply deterministic fraud rules.
+7. Combine the results into a final risk score.
+8. Assign a transaction decision.
+9. Broadcast the result through WebSockets.
+10. Display the transaction and alerts on the live dashboard.
+          │
+          ▼
+      FastAPI
